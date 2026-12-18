@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Debian 13 — 系统管理控制台</title>
+  <link rel="stylesheet" href="/static/panel.css">
+  <link rel="stylesheet" href="/static/terminal.css">
+</head>
+<body>
+  <div id="debian-panel" class="dp-app">
+    <aside class="dp-sidebar" aria-label="导航菜单">
+      <div class="dp-brand">
+        <span class="dp-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10c0-4.4-3.1-7.5-7-7.5-3.2 0-5.5 2.2-5.5 5 0 2.2 1.6 3.8 3.6 3.8 1.5 0 2.6-1 2.6-2.4 0-1-.7-1.7-1.6-1.7-.7 0-1.2.5-1.2 1.1"/>
+          </svg>
+        </span>
+        <div class="dp-brand-text">
+          <div class="dp-brand-title">Debian 13</div>
+          <div class="dp-brand-sub">trixie · amd64</div>
+        </div>
+      </div>
+
+      <nav class="dp-nav">
+        <button type="button" class="dp-nav-item active" data-dp-tab="overview"><span class="dp-nav-icon">◈</span><span>系统概览</span></button>
+        <button type="button" class="dp-nav-item" data-dp-tab="terminal"><span class="dp-nav-icon">&gt;_</span><span>系统终端</span></button>
+        <button type="button" class="dp-nav-item" data-dp-tab="services"><span class="dp-nav-icon">⚙</span><span>系统服务</span></button>
+        <button type="button" class="dp-nav-item" data-dp-tab="storage"><span class="dp-nav-icon">▤</span><span>存储与网络</span></button>
+        <button type="button" class="dp-nav-item" data-dp-tab="logs"><span class="dp-nav-icon">☰</span><span>系统日志</span></button>
+      </nav>
+
+      <div class="dp-sidebar-footer">
+        <div class="dp-host-pill"><span class="dp-status-dot"></span><span>debian · 在线</span></div>
+        <div class="dp-kernel-mini">Linux 6.12.17-amd64</div>
+      </div>
+    </aside>
+
+    <div class="dp-main">
+      <header class="dp-topbar">
+        <div class="dp-top-left">
+          <span class="dp-mobile-brand">Debian 13</span>
+          <h1 id="dp-page-title" class="dp-page-title">系统概览</h1>
+        </div>
+        <div class="dp-top-right">
+          <span id="dp-clock" class="dp-clock">--:--:--</span>
+          <button type="button" id="dp-quick-term" class="dp-top-btn">打开终端</button>
+        </div>
+      </header>
+
+      <div class="dp-content">
+        <section id="dp-view-overview" class="dp-view active">
+          <div class="dp-metrics-grid">
+            <article class="dp-card">
+              <div class="dp-card-head"><span class="dp-card-label">CPU 使用率</span><span id="dp-cpu-val" class="dp-card-num">6.4%</span></div>
+              <div class="dp-bar"><div id="dp-cpu-bar" class="dp-bar-fill dp-bar-blue" style="width:6.4%"></div></div>
+              <div class="dp-card-foot">2 vCPU · Intel Xeon E5-2680 v4</div>
+            </article>
+            <article class="dp-card">
+              <div class="dp-card-head"><span class="dp-card-label">内存占用</span><span id="dp-mem-val" class="dp-card-num">20.4%</span></div>
+              <div class="dp-bar"><div id="dp-mem-bar" class="dp-bar-fill dp-bar-green" style="width:20.4%"></div></div>
+              <div id="dp-mem-sub" class="dp-card-foot">418 MiB / 2.0 GiB · Swap 0 B</div>
+            </article>
+            <article class="dp-card">
+              <div class="dp-card-head"><span class="dp-card-label">根分区存储</span><span class="dp-card-num">12.0%</span></div>
+              <div class="dp-bar"><div class="dp-bar-fill dp-bar-purple" style="width:12%"></div></div>
+              <div class="dp-card-foot">4.8 GiB / 40.0 GiB · / (ext4)</div>
+            </article>
+            <article class="dp-card">
+              <div class="dp-card-head"><span class="dp-card-label">系统负载</span><span id="dp-load-val" class="dp-card-num">0.08</span></div>
+              <div class="dp-bar"><div id="dp-load-bar" class="dp-bar-fill dp-bar-cyan" style="width:9%"></div></div>
+              <div id="dp-uptime-sub" class="dp-card-foot">已运行 42 天 11 小时 28 分钟</div>
+            </article>
+          </div>
+          <div class="dp-two-col">
+            <article class="dp-card">
+              <div class="dp-section-head"><h2>主机硬件与系统信息</h2><span class="dp-tag dp-tag-ok">健康</span></div>
+              <dl class="dp-kv-list">
+                <div><dt>操作系统</dt><dd>Debian GNU/Linux 13 (trixie)</dd></div>
+                <div><dt>内核版本</dt><dd>6.12.17-amd64 #1 SMP PREEMPT_DYNAMIC</dd></div>
+                <div><dt>主机名称</dt><dd>debian</dd></div>
+                <div><dt>系统架构</dt><dd>x86_64 (KVM Virtual Machine)</dd></div>
+                <div><dt>网络接口</dt><dd>eth0 · 1000Mb/s Full Duplex</dd></div>
+                <div><dt>软件包状态</dt><dd>全部安全更新已安装 (APT)</dd></div>
+              </dl>
+            </article>
+            <article class="dp-card">
+              <div class="dp-section-head"><h2>实时网络与核心服务</h2><span id="dp-net-val" class="dp-tag">↓ 1.2 KB/s · ↑ 0.8 KB/s</span></div>
+              <div class="dp-mini-services">
+                <div class="dp-svc-row"><span>systemd-journald.service</span><span class="dp-pill-ok">active</span></div>
+                <div class="dp-svc-row"><span>ssh.service (OpenSSH)</span><span class="dp-pill-ok">active</span></div>
+                <div class="dp-svc-row"><span>caddy.service (HTTPS)</span><span class="dp-pill-ok">active</span></div>
+                <div class="dp-svc-row"><span>cron.service</span><span class="dp-pill-ok">active</span></div>
+                <div class="dp-svc-row"><span>systemd-timesyncd.service</span><span class="dp-pill-ok">active</span></div>
+              </div>
+              <div class="dp-card-actions">
+                <button type="button" class="dp-primary-btn" data-dp-goto="terminal">进入 Web 系统终端</button>
+                <button type="button" class="dp-ghost-btn" data-dp-goto="logs">查看 journald 日志</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="dp-view-terminal" class="dp-view dp-view-term">
+          <div class="dp-term-window">
+            <div class="dp-term-bar">
+              <div class="dp-term-dots">
+                <span class="dp-tdot dp-tdot-r"></span>
+                <span class="dp-tdot dp-tdot-y"></span>
+                <span class="dp-tdot dp-tdot-g"></span>
+              </div>
+              <span class="dp-term-title">root@debian: ~ (bash)</span>
+              <button type="button" id="dp-term-clear" class="dp-term-clear">清屏</button>
+            </div>
+            <div id="dp-term-screen" class="dp-term-screen">
+              <div id="dp-term-out" class="dp-term-out"></div>
+              <form id="dp-term-form" class="dp-term-form" autocomplete="off">
+                <span class="dp-term-prompt">root@debian:~# </span>
+                <input id="dp-term-input" class="dp-term-input" type="text" enterkeyhint="send" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="dp-view-services" class="dp-view">
+          <article class="dp-card">
+            <div class="dp-section-head"><h2>Systemd 系统服务</h2><span class="dp-tag dp-tag-ok">7 个运行中</span></div>
+            <div class="dp-table-wrap">
+              <table class="dp-table">
+                <thead><tr><th>服务单元</th><th>状态</th><th>内存</th><th>描述</th></tr></thead>
+                <tbody>
+                  <tr><td>caddy.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>46.2 MiB</td><td>Caddy HTTP/3 Web Server</td></tr>
+                  <tr><td>ssh.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>9.8 MiB</td><td>OpenBSD Secure Shell server</td></tr>
+                  <tr><td>systemd-journald.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>28.4 MiB</td><td>Journal Logging Service</td></tr>
+                  <tr><td>systemd-networkd.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>6.1 MiB</td><td>Network Configuration</td></tr>
+                  <tr><td>systemd-resolved.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>11.3 MiB</td><td>Network Name Resolution</td></tr>
+                  <tr><td>cron.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>3.2 MiB</td><td>Regular background program processing</td></tr>
+                  <tr><td>unattended-upgrades.service</td><td><span class="dp-pill-ok">active (running)</span></td><td>14.0 MiB</td><td>Unattended Upgrades Shutdown</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="dp-view-storage" class="dp-view">
+          <div class="dp-two-col">
+            <article class="dp-card">
+              <div class="dp-section-head"><h2>挂载点与磁盘分区</h2><span class="dp-tag">NVMe VirtIO</span></div>
+              <div class="dp-table-wrap">
+                <table class="dp-table">
+                  <thead><tr><th>设备</th><th>挂载点</th><th>格式</th><th>已用 / 总计</th></tr></thead>
+                  <tbody>
+                    <tr><td>/dev/vda1</td><td>/</td><td>ext4</td><td>4.8 GiB / 40.0 GiB</td></tr>
+                    <tr><td>/dev/vda15</td><td>/boot/efi</td><td>vfat</td><td>11.4 MiB / 124.0 MiB</td></tr>
+                    <tr><td>tmpfs</td><td>/run</td><td>tmpfs</td><td>1.6 MiB / 200.0 MiB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="dp-card">
+              <div class="dp-section-head"><h2>网络接口状态</h2><span class="dp-tag dp-tag-ok">UP</span></div>
+              <dl class="dp-kv-list">
+                <div><dt>eth0</dt><dd>UP · MTU 1500 · 1000Mb/s</dd></div>
+                <div><dt>lo</dt><dd>127.0.0.1/8 · ::1/128</dd></div>
+                <div><dt>TCP 拥塞控制</dt><dd>bbr</dd></div>
+                <div><dt>防火墙策略</dt><dd>iptables / netfilter (Active)</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section id="dp-view-logs" class="dp-view">
+          <article class="dp-card">
+            <div class="dp-section-head"><h2>系统日志 (journalctl -n 20)</h2><span class="dp-tag">只读</span></div>
+            <pre id="dp-log-pre" class="dp-log-pre"></pre>
+          </article>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="bg-countdown" class="bg-countdown hidden" aria-hidden="true"></div>
+  <div id="tty-shell" class="tty-shell hidden">
+    <main id="terminal-app" class="tty-screen" aria-label="Linux Terminal">
+      <div id="tty-output" class="tty-output" role="log" aria-live="polite"></div>
+      <form id="tty-form" class="tty-input-line" autocomplete="off">
+        <span id="tty-prompt" class="tty-prompt"></span>
+        <input id="tty-input" class="tty-input" type="text" enterkeyhint="send" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">
+      </form>
+    </main>
+
+    <nav id="mobile-bar" class="mobile-bar hidden" aria-label="Terminal touch keys">
+      <button type="button" class="mkey mkey-cmd" data-mkey="tab">Tab</button>
+      <button type="button" class="mkey" data-mkey="ctrl-c">^C</button>
+      <button type="button" class="mkey" data-mkey="ctrl-l">^L</button>
+      <button type="button" class="mkey" data-mkey="up">↑</button>
+      <button type="button" class="mkey" data-mkey="down">↓</button>
+      <button type="button" class="mkey mkey-cmd" data-mkey="ls">ls</button>
+      <button type="button" class="mkey mkey-cmd" data-mkey="help">help</button>
+    </nav>
+  </div>
+
+  <input id="hidden-file-input" type="file" hidden>
+
+  <section id="preview-overlay" class="preview-overlay hidden" aria-label="Zero-Trace Local Preview">
+    <header class="preview-header">
+      <div class="preview-title-wrap">
+        <span id="preview-filename" class="preview-filename"></span>
+        <span id="preview-meta" class="preview-meta"></span>
+      </div>
+      <div class="preview-actions">
+        <button type="button" id="preview-download-btn" class="tui-btn">下载</button>
+        <button type="button" id="preview-close-btn" class="tui-btn tui-btn-danger">关闭</button>
+      </div>
+    </header>
+    <div id="preview-body" class="preview-body"></div>
+  </section>
+
+  <section id="nano-overlay" class="nano-overlay hidden" aria-label="GNU nano editor">
+    <header class="nano-header">
+      <span class="nano-brand">  GNU nano 7.2</span>
+      <input id="nano-title" class="nano-title-input" type="text" placeholder="untitled" maxlength="120" spellcheck="false" autocomplete="off">
+      <span id="nano-status-flag" class="nano-flag"></span>
+    </header>
+    <textarea id="nano-editor" class="nano-editor" spellcheck="false" autocomplete="off"></textarea>
+    <div id="nano-msg-bar" class="nano-msg-bar"></div>
+    <footer class="nano-shortcuts">
+      <button type="button" class="nano-key" data-action="help"><kbd>^G</kbd><span>Help</span></button>
+      <button type="button" class="nano-key" data-action="save"><kbd>^O</kbd><span>Write Out</span></button>
+      <button type="button" class="nano-key" data-action="attach"><kbd>^A</kbd><span>Attach</span></button>
+      <button type="button" class="nano-key" data-action="history"><kbd>^H</kbd><span>Info</span></button>
+      <button type="button" class="nano-key" data-action="exit"><kbd>^X</kbd><span>Exit</span></button>
+    </footer>
+  </section>
+
+  <script src="/static/terminal.js"></script>
+  <script src="/static/panel.js"></script>
+</body>
+</html>

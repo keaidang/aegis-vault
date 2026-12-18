@@ -1,0 +1,710 @@
+:root {
+  --tty-bg: #0c0c0c;
+  --tty-fg: #d0d0d0;
+  --tty-fg-bright: #f2f2f2;
+  --tty-dim: #7a7a7a;
+  --tty-green: #4ec94e;
+  --tty-blue: #5c9eff;
+  --tty-yellow: #e5c07b;
+  --tty-red: #e06c75;
+  --tty-cyan: #56b6c2;
+  --tty-accent: #e95420;
+  --nano-bar-bg: #d0d0d0;
+  --nano-bar-fg: #0c0c0c;
+  --vv-height: 100dvh;
+  --vv-top: 0px;
+  --font-mono: "JetBrains Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--tty-bg);
+  color: var(--tty-fg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.48;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tty-shell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vv-top);
+  height: var(--vv-height);
+  display: flex;
+  flex-direction: column;
+  background: var(--tty-bg);
+  overflow: hidden;
+}
+
+.tty-screen {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  cursor: text;
+  display: flex;
+  flex-direction: column;
+}
+
+.tty-output {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tty-line {
+  margin: 0;
+  min-height: 1.48em;
+}
+
+.tty-line.dim { color: var(--tty-dim); }
+.tty-line.ok { color: var(--tty-green); }
+.tty-line.warn { color: var(--tty-yellow); }
+.tty-line.err { color: var(--tty-red); }
+.tty-line.info { color: var(--tty-cyan); }
+.tty-line.bright { color: var(--tty-fg-bright); font-weight: 600; }
+
+.prompt-user { color: var(--tty-green); font-weight: 600; }
+.prompt-sep { color: var(--tty-fg); }
+.prompt-path { color: var(--tty-blue); font-weight: 600; }
+.prompt-sig { color: var(--tty-fg); }
+
+.tty-input-line {
+  display: flex;
+  align-items: baseline;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.tty-prompt {
+  white-space: pre;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.tty-input {
+  flex: 1;
+  min-width: 60px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--tty-fg-bright);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  margin: 0;
+  caret-color: var(--tty-fg-bright);
+}
+
+/* Mobile terminal helper bar: hidden on desktop & hidden before login */
+.mobile-bar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: #141414;
+  border-top: 1px solid #262626;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.mobile-bar.hidden {
+  display: none !important;
+}
+
+.mkey {
+  background: #1f1f1f;
+  color: var(--tty-fg-bright);
+  border: 1px solid #333;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+  min-width: 42px;
+  padding: 0 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.mkey:active {
+  background: #333;
+}
+
+.mkey-cmd {
+  color: var(--tty-cyan);
+}
+
+/* GNU nano overlay */
+.nano-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vv-top);
+  height: var(--vv-height);
+  background: var(--tty-bg);
+  color: var(--tty-fg);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.nano-overlay.hidden {
+  display: none;
+}
+
+.nano-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--nano-bar-bg);
+  color: var(--nano-bar-fg);
+  padding: max(4px, env(safe-area-inset-top)) 10px 4px;
+  gap: 10px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.nano-brand {
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+.nano-title-input {
+  flex: 1;
+  min-width: 80px;
+  max-width: 480px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.35);
+  color: var(--nano-bar-fg);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  padding: 2px 6px;
+}
+
+.nano-flag {
+  min-width: 72px;
+  text-align: right;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.nano-editor {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: var(--tty-bg);
+  color: var(--tty-fg-bright);
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  caret-color: var(--tty-fg-bright);
+  -webkit-overflow-scrolling: touch;
+}
+
+.nano-msg-bar {
+  min-height: 24px;
+  padding: 3px 10px;
+  text-align: center;
+  color: var(--tty-yellow);
+  background: #141414;
+  border-top: 1px solid #242424;
+  font-size: 12.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nano-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 6px 12px max(10px, env(safe-area-inset-bottom));
+  background: var(--tty-bg);
+  border-top: 1px solid #222;
+  flex-shrink: 0;
+}
+
+.nano-key {
+  background: transparent;
+  border: none;
+  color: var(--tty-fg);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  touch-action: manipulation;
+}
+
+.nano-key:hover {
+  color: var(--tty-fg-bright);
+}
+
+.nano-key kbd {
+  background: var(--nano-bar-bg);
+  color: var(--nano-bar-fg);
+  font-family: inherit;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  html, body {
+    font-size: 13.5px;
+  }
+  .tty-screen {
+    padding: max(10px, env(safe-area-inset-top)) 10px 10px;
+  }
+  /* 16px prevents iOS Safari auto-zoom on input focus */
+  .tty-input,
+  .nano-editor,
+  .nano-title-input {
+    font-size: 16px;
+  }
+  .mobile-bar {
+    display: flex;
+  }
+  .nano-brand {
+    display: none;
+  }
+  .nano-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+  }
+  .nano-key {
+    justify-content: center;
+    min-height: 38px;
+    padding: 4px 4px;
+    background: #171717;
+    border: 1px solid #2c2c2c;
+    border-radius: 4px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .nano-key:active {
+    background: #2b2b2b;
+  }
+  .nano-key span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+/* Cool background-layer countdown on login screen (no label) */
+.bg-countdown {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(2.2rem, 8.5vw, 6.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(208, 208, 208, 0.09);
+  text-shadow:
+    0 0 28px rgba(78, 201, 78, 0.12),
+    0 0 60px rgba(86, 182, 194, 0.06);
+  white-space: nowrap;
+}
+
+.bg-countdown.hidden {
+  display: none;
+}
+
+.tty-shell {
+  z-index: 1;
+  background: transparent;
+}
+
+/* Responsive command help table (desktop 2-col, mobile clean stacked) */
+.help-section-title {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.help-row {
+  display: grid;
+  grid-template-columns: 24ch minmax(0, 1fr);
+  gap: 2px 12px;
+  padding-left: 10px;
+  align-items: baseline;
+}
+
+.help-cmd {
+  color: var(--tty-cyan);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.help-cmd:hover {
+  text-decoration: underline;
+  color: var(--tty-fg-bright);
+}
+
+.help-desc {
+  color: var(--tty-fg);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .help-list {
+    gap: 5px;
+  }
+  .help-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 3px 0 4px 10px;
+    border-left: 2px solid #262626;
+  }
+  .help-cmd {
+    white-space: normal;
+    word-break: break-word;
+    font-size: 13.5px;
+  }
+  .help-desc {
+    color: #b5b5b5;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+}
+
+/* === A1 + D: Modern Geek TUI Topbar, Interactive Cards & Zero-Trace Preview === */
+.tui-btn {
+  background: #1a1e26;
+  color: #d6dde8;
+  border: 1px solid #2d3340;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  touch-action: manipulation;
+}
+
+.tui-btn:hover {
+  background: #252b36;
+  border-color: #3d4657;
+  color: #fff;
+}
+
+.tui-btn:active {
+  background: #2f3745;
+}
+
+.tui-btn-accent {
+  background: rgba(78, 201, 78, 0.14);
+  border-color: rgba(78, 201, 78, 0.35);
+  color: #7ee07e;
+}
+
+.tui-btn-accent:hover {
+  background: rgba(78, 201, 78, 0.24);
+  border-color: rgba(78, 201, 78, 0.55);
+  color: #b4f5b4;
+}
+
+.tui-btn-danger {
+  color: #f08a92;
+  border-color: rgba(224, 108, 117, 0.28);
+}
+
+.tui-btn-danger:hover {
+  background: rgba(224, 108, 117, 0.16);
+  border-color: rgba(224, 108, 117, 0.5);
+  color: #ffb4ba;
+}
+
+/* Interactive file & note list cards inside terminal output */
+.tui-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 10px;
+  max-width: 920px;
+}
+
+.tui-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(22, 26, 33, 0.85);
+  border: 1px solid #242a35;
+  border-radius: 8px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.tui-item:hover {
+  border-color: #384254;
+  background: rgba(28, 33, 42, 0.92);
+}
+
+.tui-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.tui-item-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tui-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  background: #232834;
+  color: #9ba8bd;
+}
+
+.tui-badge-img {
+  background: rgba(86, 182, 194, 0.16);
+  color: #7ad8e3;
+}
+
+.tui-badge-txt {
+  background: rgba(92, 158, 255, 0.16);
+  color: #8cbcff;
+}
+
+.tui-badge-note {
+  background: rgba(229, 192, 123, 0.16);
+  color: #efd08f;
+}
+
+.tui-item-name {
+  color: #eef3fa;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tui-item-main:hover .tui-item-name {
+  color: #7cd4df;
+  text-decoration: underline;
+}
+
+.tui-item-meta {
+  font-size: 11.5px;
+  color: #7d8797;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.tui-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tui-act-btn {
+  background: #171a21;
+  color: #c8d1df;
+  border: 1px solid #2c3340;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.tui-act-btn:hover {
+  background: #252b36;
+  color: #fff;
+  border-color: #414c61;
+}
+
+.tui-act-btn.act-preview {
+  color: #7cd4df;
+  border-color: rgba(86, 182, 194, 0.32);
+}
+
+.tui-act-btn.act-del {
+  color: #e6838b;
+  border-color: rgba(224, 108, 117, 0.25);
+}
+
+.tui-act-btn.act-del:hover {
+  background: rgba(224, 108, 117, 0.16);
+  border-color: rgba(224, 108, 117, 0.48);
+}
+
+/* Zero-trace local RAM preview overlay */
+.preview-overlay {
+  position: fixed;
+  inset: 0;
+  top: var(--vv-top);
+  height: var(--vv-height);
+  background: rgba(8, 10, 14, 0.94);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.preview-overlay.hidden {
+  display: none !important;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+  background: #12151c;
+  border-bottom: 1px solid #232836;
+  flex-shrink: 0;
+}
+
+.preview-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.preview-filename {
+  color: #f0f4fa;
+  font-weight: 600;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-meta {
+  color: #6bc97d;
+  font-size: 11px;
+}
+
+.preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.preview-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  -webkit-overflow-scrolling: touch;
+}
+
+.preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+  margin: auto;
+}
+
+.preview-text {
+  width: 100%;
+  max-width: 960px;
+  margin: 0;
+  padding: 14px 16px;
+  background: #101319;
+  border: 1px solid #222834;
+  border-radius: 8px;
+  color: #dfe6f0;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .tui-btn {
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+  .tui-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 8px 10px;
+  }
+  .tui-item-actions {
+    justify-content: flex-end;
+    border-top: 1px solid #1e232d;
+    padding-top: 6px;
+  }
+  .tui-act-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  aegis-vault:
+    build: .
+    ports:
+      - "46746:46746"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - AEGIS_DATA_DIR=/app/data
+      - AUDIT_LOG_DIR=/app/data
+      - CHECKIN_TIMEOUT=72
+      - TERMINAL_HOSTNAME=debian
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    restart: unless-stopped

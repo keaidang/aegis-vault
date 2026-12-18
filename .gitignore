@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+
+# Go binaries & test outputs
+/aegis-vault
+*.exe
+*.test
+*.out
+coverage.out
+
+.DS_Store
+Thumbs.db
+*.log
+data/
+tmp/
+
+# Built WASM artifacts (compiled from cmd/aegis-wasm)
+web/static/aegis_pq.wasm
+web/static/wasm_exec.js
